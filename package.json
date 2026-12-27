@@ -1,0 +1,11 @@
+{
+  "name": "buildforge-data",
+  "private": true,
+  "type": "module",
+  "description": "Dados diários de builds recomendadas para o app BuildForge",
+  "scripts": {
+    "lol": "node scripts/lol.mjs",
+    "wcl": "node scripts/wcl.mjs"
+  },
+  "engines": { "node": ">=22" }
+}

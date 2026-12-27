@@ -1,0 +1,552 @@
+{
+ "warrior": [
+  {
+   "level": "15",
+   "choices": [
+    "Juggernaut",
+    "Double Time",
+    "Warbringer"
+   ]
+  },
+  {
+   "level": "30",
+   "choices": [
+    "Enraged Regeneration",
+    "Second Wind",
+    "Impending Victory"
+   ]
+  },
+  {
+   "level": "45",
+   "choices": [
+    "Staggering Shout",
+    "Piercing Howl",
+    "Disrupting Shout"
+   ]
+  },
+  {
+   "level": "60",
+   "choices": [
+    "Bladestorm",
+    "Shockwave",
+    "Dragon Roar"
+   ]
+  },
+  {
+   "level": "75",
+   "choices": [
+    "Mass Spell Reflection",
+    "Safeguard",
+    "Vigilance"
+   ]
+  },
+  {
+   "level": "90",
+   "choices": [
+    "Avatar",
+    "Bloodbath",
+    "Storm Bolt"
+   ]
+  }
+ ],
+ "paladin": [
+  {
+   "level": "15",
+   "choices": [
+    "Speed of Light",
+    "Long Arm of the Law",
+    "Pursuit of Justice"
+   ]
+  },
+  {
+   "level": "30",
+   "choices": [
+    "Fist of Justice",
+    "Repentance",
+    "Burden of Guilt"
+   ]
+  },
+  {
+   "level": "45",
+   "choices": [
+    "Selfless Healer",
+    "Eternal Flame",
+    "Sacred Shield"
+   ]
+  },
+  {
+   "level": "60",
+   "choices": [
+    "Hand of Purity",
+    "Unbreakable Spirit",
+    "Clemency"
+   ]
+  },
+  {
+   "level": "75",
+   "choices": [
+    "Holy Avenger",
+    "Sanctified Wrath",
+    "Divine Purpose"
+   ]
+  },
+  {
+   "level": "90",
+   "choices": [
+    "Holy Prism",
+    "Light's Hammer",
+    "Execution Sentence"
+   ]
+  }
+ ],
+ "hunter": [
+  {
+   "level": "15",
+   "choices": [
+    "Posthaste",
+    "Narrow Escape",
+    "Crouching Tiger, Hidden Chimera"
+   ]
+  },
+  {
+   "level": "30",
+   "choices": [
+    "Silencing Shot",
+    "Wyvern Sting",
+    "Binding Shot"
+   ]
+  },
+  {
+   "level": "45",
+   "choices": [
+    "Exhilaration",
+    "Aspect of the Iron Hawk",
+    "Spirit Bond"
+   ]
+  },
+  {
+   "level": "60",
+   "choices": [
+    "Fervor",
+    "Dire Beast",
+    "Thrill of the Hunt"
+   ]
+  },
+  {
+   "level": "75",
+   "choices": [
+    "A Murder of Crows",
+    "Blink Strike",
+    "Lynx Rush"
+   ]
+  },
+  {
+   "level": "90",
+   "choices": [
+    "Glaive Toss",
+    "Powershot",
+    "Barrage"
+   ]
+  }
+ ],
+ "rogue": [
+  {
+   "level": "15",
+   "choices": [
+    "Nightstalker",
+    "Subterfuge",
+    "Shadow Focus"
+   ]
+  },
+  {
+   "level": "30",
+   "choices": [
+    "Deadly Throw",
+    "Nerve Strike",
+    "Combat Readiness"
+   ]
+  },
+  {
+   "level": "45",
+   "choices": [
+    "Cheat Death",
+    "Leeching Poison",
+    "Elusiveness"
+   ]
+  },
+  {
+   "level": "60",
+   "choices": [
+    "Cloak and Dagger",
+    "Shadowstep",
+    "Burst of Speed"
+   ]
+  },
+  {
+   "level": "75",
+   "choices": [
+    "Prey on the Weak",
+    "Paralytic Poison",
+    "Dirty Tricks"
+   ]
+  },
+  {
+   "level": "90",
+   "choices": [
+    "Shuriken Toss",
+    "Marked for Death",
+    "Anticipation"
+   ]
+  }
+ ],
+ "priest": [
+  {
+   "level": "15",
+   "choices": [
+    "Void Tendrils",
+    "Psyfiend",
+    "Dominate Mind"
+   ]
+  },
+  {
+   "level": "30",
+   "choices": [
+    "Body and Soul",
+    "Angelic Feather",
+    "Phantasm"
+   ]
+  },
+  {
+   "level": "45",
+   "choices": [
+    "From Darkness, Comes Light",
+    "Mindbender",
+    "Power Word: Solace"
+   ]
+  },
+  {
+   "level": "60",
+   "choices": [
+    "Desperate Prayer",
+    "Spectral Guise",
+    "Angelic Bulwark"
+   ]
+  },
+  {
+   "level": "75",
+   "choices": [
+    "Twist of Fate",
+    "Power Infusion",
+    "Divine Insight"
+   ]
+  },
+  {
+   "level": "90",
+   "choices": [
+    "Cascade",
+    "Divine Star",
+    "Halo"
+   ]
+  }
+ ],
+ "deathknight": [
+  {
+   "level": "56",
+   "choices": [
+    "Roiling Blood",
+    "Plague Leech",
+    "Unholy Blight"
+   ]
+  },
+  {
+   "level": "57",
+   "choices": [
+    "Lichborne",
+    "Anti-Magic Zone",
+    "Purgatory"
+   ]
+  },
+  {
+   "level": "58",
+   "choices": [
+    "Death's Advance",
+    "Chilblains",
+    "Asphyxiate"
+   ]
+  },
+  {
+   "level": "60",
+   "choices": [
+    "Death Pact",
+    "Death Siphon",
+    "Conversion"
+   ]
+  },
+  {
+   "level": "75",
+   "choices": [
+    "Blood Tap",
+    "Runic Empowerment",
+    "Runic Corruption"
+   ]
+  },
+  {
+   "level": "90",
+   "choices": [
+    "Gorefiend's Grasp",
+    "Remorseless Winter",
+    "Desecrated Ground"
+   ]
+  }
+ ],
+ "shaman": [
+  {
+   "level": "15",
+   "choices": [
+    "Nature's Guardian",
+    "Stone Bulwark Totem",
+    "Astral Shift"
+   ]
+  },
+  {
+   "level": "30",
+   "choices": [
+    "Frozen Power",
+    "Earthgrab Totem",
+    "Windwalk Totem"
+   ]
+  },
+  {
+   "level": "45",
+   "choices": [
+    "Call of the Elements",
+    "Totemic Restoration",
+    "Totemic Projection"
+   ]
+  },
+  {
+   "level": "60",
+   "choices": [
+    "Elemental Mastery",
+    "Ancestral Swiftness",
+    "Echo of the Elements"
+   ]
+  },
+  {
+   "level": "75",
+   "choices": [
+    "Healing Tide Totem",
+    "Ancestral Guidance",
+    "Conductivity"
+   ]
+  },
+  {
+   "level": "90",
+   "choices": [
+    "Unleashed Fury",
+    "Primal Elementalist",
+    "Elemental Blast"
+   ]
+  }
+ ],
+ "mage": [
+  {
+   "level": "15",
+   "choices": [
+    "Presence of Mind",
+    "Blazing Speed",
+    "Ice Floes"
+   ]
+  },
+  {
+   "level": "30",
+   "choices": [
+    "Temporal Shield",
+    "Flameglow",
+    "Ice Barrier"
+   ]
+  },
+  {
+   "level": "45",
+   "choices": [
+    "Ring of Frost",
+    "Ice Ward",
+    "Frostjaw"
+   ]
+  },
+  {
+   "level": "60",
+   "choices": [
+    "Greater Invisibility",
+    "Cauterize",
+    "Cold Snap"
+   ]
+  },
+  {
+   "level": "75",
+   "choices": [
+    "Nether Tempest",
+    "Living Bomb",
+    "Frost Bomb"
+   ]
+  },
+  {
+   "level": "90",
+   "choices": [
+    "Invocation",
+    "Rune of Power",
+    "Incanter's Ward"
+   ]
+  }
+ ],
+ "warlock": [
+  {
+   "level": "15",
+   "choices": [
+    "Dark Regeneration",
+    "Soul Leech",
+    "Harvest Life"
+   ]
+  },
+  {
+   "level": "30",
+   "choices": [
+    "Howl of Terror",
+    "Mortal Coil",
+    "Shadowfury"
+   ]
+  },
+  {
+   "level": "45",
+   "choices": [
+    "Soul Link",
+    "Sacrificial Pact",
+    "Dark Bargain"
+   ]
+  },
+  {
+   "level": "60",
+   "choices": [
+    "Blood Horror",
+    "Burning Rush",
+    "Unbound Will"
+   ]
+  },
+  {
+   "level": "75",
+   "choices": [
+    "Grimoire of Supremacy",
+    "Grimoire of Service",
+    "Grimoire of Sacrifice"
+   ]
+  },
+  {
+   "level": "90",
+   "choices": [
+    "Archimonde's Vengeance",
+    "Kil'jaeden's Cunning",
+    "Mannoroth's Fury"
+   ]
+  }
+ ],
+ "monk": [
+  {
+   "level": "15",
+   "choices": [
+    "Celerity",
+    "Tiger's Lust",
+    "Momentum"
+   ]
+  },
+  {
+   "level": "30",
+   "choices": [
+    "Chi Wave",
+    "Zen Sphere",
+    "Chi Burst"
+   ]
+  },
+  {
+   "level": "45",
+   "choices": [
+    "Power Strikes",
+    "Ascension",
+    "Chi Brew"
+   ]
+  },
+  {
+   "level": "60",
+   "choices": [
+    "Ring of Peace",
+    "Charging Ox Wave",
+    "Leg Sweep"
+   ]
+  },
+  {
+   "level": "75",
+   "choices": [
+    "Healing Elixirs",
+    "Dampen Harm",
+    "Diffuse Magic"
+   ]
+  },
+  {
+   "level": "90",
+   "choices": [
+    "Rushing Jade Wind",
+    "Invoke Xuen, the White Tiger",
+    "Chi Torpedo"
+   ]
+  }
+ ],
+ "druid": [
+  {
+   "level": "15",
+   "choices": [
+    "Feline Swiftness",
+    "Displacer Beast",
+    "Wild Charge"
+   ]
+  },
+  {
+   "level": "30",
+   "choices": [
+    "Nature's Swiftness",
+    "Renewal",
+    "Cenarion Ward"
+   ]
+  },
+  {
+   "level": "45",
+   "choices": [
+    "Faerie Swarm",
+    "Mass Entanglement",
+    "Typhoon"
+   ]
+  },
+  {
+   "level": "60",
+   "choices": [
+    "Soul of the Forest",
+    "Incarnation",
+    "Force of Nature"
+   ]
+  },
+  {
+   "level": "75",
+   "choices": [
+    "Disorienting Roar",
+    "Ursol's Vortex",
+    "Mighty Bash"
+   ]
+  },
+  {
+   "level": "90",
+   "choices": [
+    "Heart of the Wild",
+    "Dream of Cenarius",
+    "Nature's Vigil"
+   ]
+  }
+ ]
+}

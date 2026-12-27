@@ -1,0 +1,57 @@
+name: Builds do dia
+
+on:
+  schedule:
+    - cron: '0 7 * * *'   # todo dia, 7h UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Trazer os dados de ontem (branch data)
+        run: |
+          if git ls-remote --exit-code origin data >/dev/null; then
+            git fetch --depth 1 origin data
+            git --work-tree=. checkout origin/data -- data raw 2>/dev/null || true
+            git reset -q
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: WoW e MoP Classic (Warcraft Logs)
+        env:
+          WCL_CLIENT_ID: ${{ secrets.WCL_CLIENT_ID }}
+          WCL_CLIENT_SECRET: ${{ secrets.WCL_CLIENT_SECRET }}
+        run: node scripts/wcl.mjs
+
+      - name: League of Legends (API da Riot)
+        env:
+          RIOT_API_KEY: ${{ secrets.RIOT_API_KEY }}
+        run: node scripts/lol.mjs
+
+      - name: Publicar na branch data
+        run: |
+          mkdir -p /tmp/pub && cp -r data /tmp/pub/ 2>/dev/null || true
+          cp -r raw /tmp/pub/ 2>/dev/null || true
+          cd /tmp/pub
+          if [ ! -d data ]; then echo "Nada para publicar ainda."; exit 0; fi
+          printf '# Dados do BuildForge\n\nGerados automaticamente todo dia. O app lê os arquivos em data/.\n' > README.md
+          git init -q -b data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Builds do dia $(date -u +%F)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data
