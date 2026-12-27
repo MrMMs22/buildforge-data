@@ -76,7 +76,7 @@ function talentNames(t) {
 
 // Junta os rankings de uma especialização (vários chefes) em contagens.
 function aggregate(rankings) {
-  const a = { n: 0, talents: {}, gear: SLOT.map(() => ({})), names: {}, codes: {} };
+  const a = { n: 0, talents: {}, gear: SLOT.map(() => ({})), names: {}, icons: {}, codes: {} };
   for (const r of rankings) {
     a.n++;
     for (const t of talentNames(r.talents)) bump(a.talents, t, true);
@@ -86,6 +86,7 @@ function aggregate(rankings) {
       if (!g || !g.id || !SLOT[i] || i === 3 || i === 17) return;
       bump(a.gear[i], String(g.id), true);
       if (g.name) a.names[g.id] = g.name;
+      if (g.icon) a.icons[g.id] = String(g.icon).replace(/\.(jpg|png)$/i, '');
     });
   }
   return a;
@@ -96,10 +97,15 @@ function gearLines(a) {
   a.gear.forEach((m, i) => {
     const t = top(m, Math.max(2, a.n * 0.1))[0];
     if (!t) return;
-    const name = a.names[t[0]] || `Item ${t[0]}`;
-    out.push(`${SLOT[i]}: ${name} (${Math.round((t[1][0] / a.n) * 100)}%)`);
+    if (out.some((o) => o.id === Number(t[0]))) return;
+    const icon = a.icons[t[0]];
+    out.push({
+      id: Number(t[0]), name: a.names[t[0]] || `Item ${t[0]}`, rarity: 'legendary', kind: undefined,
+      type: `${SLOT[i]} · ${Math.round((t[1][0] / a.n) * 100)}% dos melhores`,
+      img: icon ? `https://render.worldofwarcraft.com/us/icons/56/${icon}.jpg` : undefined,
+    });
   });
-  return [...new Set(out)];
+  return out;
 }
 
 async function zonesOf(gql) {
