@@ -23,7 +23,8 @@ jobs:
         run: |
           if git ls-remote --exit-code origin data >/dev/null; then
             git fetch --depth 1 origin data
-            git --work-tree=. checkout origin/data -- data raw 2>/dev/null || true
+            git checkout origin/data -- data 2>/dev/null || true
+            git checkout origin/data -- raw 2>/dev/null || true
             git reset -q
           fi
 
