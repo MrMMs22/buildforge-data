@@ -31,6 +31,11 @@ async function main() {
   const byId = {}; const cost = {};
   for (const [k, v] of Object.entries(items)) { if (v?.id != null) { byId[v.id] = k; cost[k] = v.cost || 0; } }
   const real = (k) => !k.startsWith('recipe_') && cost[k] > 0;
+  // itens que se compram prontos e contam como item final mesmo sem receita
+  const SOLO = new Set(['blink', 'aghanims_shard', 'gem', 'rapier', 'moon_shard']);
+  const isFinal = (k) => SOLO.has(k) || (Array.isArray(items[k]?.components) && items[k].components.length > 0);
+  // tira o que já é peça de outro item da mesma lista (Yasha quando tem Manta)
+  const noParts = (list) => list.filter((k) => !list.some((o) => o !== k && (items[o]?.components || []).includes(k)));
   const st = Object.fromEntries(stats.map((s) => [s.id, s]));
   const heroes = {};
   let ok = 0;
@@ -42,11 +47,11 @@ async function main() {
     const start = top(pop.start_game_items, byId, 6, { keep: (k) => cost[k] > 0 && !k.startsWith('recipe_') });
     const early = top(pop.early_game_items, byId, 5, { keep: (k) => real(k) && !SKIP.has(k) });
     const used = new Set(early);
-    const mid = top(pop.mid_game_items, byId, 8, { keep: (k) => real(k) && !SKIP.has(k) && !used.has(k) }).slice(0, 5);
+    const mid = noParts(top(pop.mid_game_items, byId, 12, { keep: (k) => real(k) && !SKIP.has(k) && !used.has(k) && isFinal(k) })).slice(0, 5);
     mid.forEach((k) => used.add(k));
-    const late = top(pop.late_game_items, byId, 8, { keep: (k) => real(k) && !SKIP.has(k) && !used.has(k) }).slice(0, 4);
+    const late = noParts(top(pop.late_game_items, byId, 12, { keep: (k) => real(k) && !SKIP.has(k) && !used.has(k) && isFinal(k) })).slice(0, 4);
     const core = [];
-    for (const k of [...mid, ...late]) {
+    for (const k of noParts([...mid, ...late])) {
       if (BOOTS.has(k) && core.some((x) => BOOTS.has(x))) continue;
       if (cost[k] >= 1000 && core.length < 6) core.push(k);
     }
