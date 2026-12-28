@@ -59,7 +59,7 @@ async function main() {
     const s = st[h.id] || {};
     const games = s.pro_pick || 0;
     heroes[id] = [{
-      mode: 'Profissionais', title: 'Itens dos profissionais agora',
+      mode: 'Atualizada todo dia', title: 'Profissionais',
       source: 'OpenDota · partidas profissionais recentes',
       stats: games ? { games, wr: s.pro_win / games } : {},
       when: games ? `Itens mais comprados por ${h.localized_name} nas partidas profissionais recentes (${games} partidas no patch).` : `Itens mais comprados por ${h.localized_name} nas partidas profissionais recentes.`,
