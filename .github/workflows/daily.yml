@@ -32,6 +32,9 @@ jobs:
         with:
           node-version: 24
 
+      - name: Dota 2 (OpenDota, sem chave)
+        run: node scripts/dota.mjs || echo "Dota falhou hoje; mantendo os dados de ontem."
+
       - name: WoW e MoP Classic (Warcraft Logs)
         env:
           WCL_CLIENT_ID: ${{ secrets.WCL_CLIENT_ID }}

@@ -7,6 +7,7 @@ Todo dia o GitHub Actions roda os scripts abaixo e publica o resultado na branch
 | Arquivo | Fonte | O que tem |
 |---|---|---|
 | `data/lol.json` | API oficial da Riot (partidas de Mestre+ na Coreia, Europa Oeste e América do Norte, e ARAM) | Build recomendada, outra rota, núcleo alternativo e ARAM: runas, feitiços, ordem de habilidades, itens e itens situacionais |
+| `data/dota.json` | API pública do OpenDota (sem chave) | Itens que os profissionais mais compram com cada herói, por fase do jogo |
 | `data/wow.json` | API v2 do Warcraft Logs | Talentos e equipamentos mais usados nos melhores registros de raide mítica e Mítica+ |
 | `data/mop.json` | API v2 do Warcraft Logs (Classic) | Talentos e equipamentos mais usados na raide atual de MoP Classic |
 
