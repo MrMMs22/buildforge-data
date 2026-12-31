@@ -1,0 +1,5 @@
+# Página de obrigado e conferência do pagamento do BuildForge Pro (extensão do Chrome).
+# No Netlify: novo site a partir deste repositório, com "Base directory" = pagamento.
+[build]
+  publish = "site"
+  functions = "netlify/functions"
