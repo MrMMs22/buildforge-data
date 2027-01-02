@@ -38,11 +38,22 @@ async function main() {
   const noParts = (list) => list.filter((k) => !list.some((o) => o !== k && (items[o]?.components || []).includes(k)));
   const st = Object.fromEntries(stats.map((s) => [s.id, s]));
   const heroes = {};
+  const counters = {};
+  const nameOf = Object.fromEntries(Object.values(heroesC).map((x) => [x.id, x.name.replace('npc_dota_hero_', '')]));
   let ok = 0;
   for (const h of Object.values(heroesC)) {
     const id = h.name.replace('npc_dota_hero_', '');
     let pop;
     try { pop = await get(`heroes/${h.id}/itemPopularity`); } catch (e) { console.log(`${id}: ${e.message}`); continue; }
+    await sleep(1100);
+    // contra quem vai bem ou mal: vitórias contra cada herói nas partidas profissionais (só com 10 partidas ou mais)
+    try {
+      const mu = (await get(`heroes/${h.id}/matchups`)).filter((m) => m.games_played >= 10 && nameOf[m.hero_id])
+        .map((m) => ({ id: nameOf[m.hero_id], wr: Math.round((m.wins / m.games_played) * 1000) / 1000, n: m.games_played }));
+      const good = mu.filter((m) => m.wr > 0.55).sort((a, b) => b.wr - a.wr).slice(0, 6);
+      const bad = mu.filter((m) => m.wr < 0.45).sort((a, b) => a.wr - b.wr).slice(0, 6);
+      if (good.length || bad.length) counters[id] = { good, bad };
+    } catch (e) { console.log(`${id} confrontos: ${e.message}`); }
     await sleep(1100);
     const start = top(pop.start_game_items, byId, 6, { keep: (k) => cost[k] > 0 && !k.startsWith('recipe_') });
     const early = top(pop.early_game_items, byId, 5, { keep: (k) => real(k) && !SKIP.has(k) });
@@ -78,6 +89,7 @@ async function main() {
   if (ok < 50) { console.log('Poucos heróis: mantendo o arquivo de ontem.'); return; }
   fs.writeFileSync(path.join(root, 'data', 'dota.json'), JSON.stringify({
     updated: new Date().toISOString(), source: 'OpenDota · partidas profissionais recentes', heroes,
+    counters, countersSource: 'partidas profissionais recentes (OpenDota, só confrontos com 10 partidas ou mais)',
   }));
 }
 
